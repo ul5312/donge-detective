@@ -568,7 +568,7 @@ function vCases(){
 
 function vBrief(){
  return `<div class="two"><div>${pic(CASE.victimImg,CASE.victimCap,'tall')}</div><div class="paper"><h2>案情簡報</h2><p>${Object.keys(CASES).indexOf(CID)>=6?seasonTag(Object.keys(CASES).indexOf(CID)):''}${stars(CID)}</p>${CASE.brief.map(p=>`<p>${p}</p>`).join('')}
- <h3>怎麼玩</h3><p>到現場搜證、把物證送鑑識（${LAB_MAX} 次；用完可以請檢察官加批，但更花時間）、審訊關係人。發現口供有矛盾，就在那句話出示證據。在推理板把兩張相關的卡片配對，可以得到推論。最後填寫結案報告。</p><p>第一次前往一個地點要 2 小時，每個人第一次審訊要 1 小時（之後再問不另花時間），送驗依項目花 3 到 6 小時。</p><p>出示錯的證據不花時間，但會消耗對方的耐性（●●●）；耐性用完，要等 3 小時才能再問。結案報告被退件，要花 4 小時重寫。</p>
+ <h3>怎麼玩</h3><p>到現場蒐證、把物證送鑑識（${LAB_MAX} 次；用完可以請檢察官加批，但更花時間）、審訊關係人。發現口供有矛盾，就在那句話出示證據。在推理板把兩張相關的卡片配對，可以得到推論。最後填寫結案報告。</p><p>每個地點第一次蒐證要 2 小時，每個人第一次審訊要 1 小時（之後再問不另花時間），送驗依項目花 3 到 6 小時。</p><p>出示錯的證據不花時間，但會消耗對方的耐性（●●●）；耐性用完，要等 3 小時才能再問。結案報告被退件，要花 4 小時重寫。</p>
  ${CASE.timeline?'<p><b>這一案多了「時間軸」</b>：帶時間的線索會自動排好。其中只有一個時間是假的，手上有證據能推翻它時再標記為可疑。標錯會浪費 1 小時。</p>':''}
  <button class="pri" data-a="go" data-v="scene">開始調查</button></div></div>`;
 }
@@ -577,7 +577,7 @@ function vScene(){
  if(sub&&L[sub]){const l=L[sub];
   return `<button data-a="go" data-v="scene">← 回到地點列表</button><h2 style="margin-top:14px">${l.n}</h2><div class="two"><div>${pic(l.img,l.n)}<p class="mute">${l.d}</p></div>
   <div class="list"><p class="mute">點選可疑的地方：</p>${l.spots.map(id=>`<button data-a="spot" data-v="${id}" class="${has(id)?'found':''}">${has(id)?ev(id):`<span class="ev"><b>調查：${C[id].t}</b></span>`}</button>`).join('')}</div></div>`;}
- return `<h2>現場</h2><div class="grid">${Object.entries(L).map(([k,l])=>`<div class="card">${pic(l.img,l.n)}<div class="in"><h3>${l.n}</h3><p class="mute">${l.d}</p><button data-a="loc" data-v="${k}">${S.visited[k]?'前往':'前往（2 小時）'}</button></div></div>`).join('')}</div>`;
+ return `<h2>現場</h2><div class="grid">${Object.entries(L).map(([k,l])=>`<div class="card">${pic(l.img,l.n)}<div class="in"><h3>${l.n}</h3><p class="mute">${l.d}</p><button data-a="loc" data-v="${k}">${S.visited[k]?'回到現場':'蒐證（2 小時）'}</button></div></div>`).join('')}</div>`;
 }
 
 function vTalk(){
@@ -728,7 +728,7 @@ document.addEventListener('click',e=>{
  if(a==='go'){go(v);return}
  if(S.done){return}
  if(a==='hint'){S.hints++;save();overlay(`<div class="lw"><img src="img/linger.jpg" alt="鑑識員菱兒"><div><h3>鑑識員菱兒</h3><p>${hint()}</p><p class="mute">求助會讓結算分數扣 5 分。</p></div></div>`);render();return}
- if(a==='loc'){if(!S.visited[v]){S.visited[v]=1;spend(2,`前往${L[v].n}`)}if(view!=='end')go('scene',v);else render();return}
+ if(a==='loc'){if(!S.visited[v]){S.visited[v]=1;spend(2,`蒐證：${L[v].n}`)}if(view!=='end')go('scene',v);else render();return}
  if(a==='spot'){if(gain(v))toast(`取得：${C[v].t}`);save();render();return}
  if(a==='who'){S.met=S.met||{};if(!S.met[v]){S.met[v]=1;spend(1,`${P[v].n}被帶進審訊室`)}S.cur=v;if(view!=='end')go('talk',v);else render();return}
  if(a==='obs'){const p=P[sub];gain(p.obs);toast(`取得：${C[p.obs].t}`);save();render();return}
